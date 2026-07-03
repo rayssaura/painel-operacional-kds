@@ -1,33 +1,23 @@
-# painel-operacional-kds
+# 🍳 Painel KDS Multimarca - Grupo Bode do Nô
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+Um sistema de KDS (Kitchen Display System) de alta performance projetado para cozinhas centralizadas (Dark Kitchens) que operam múltiplas marcas simultaneamente em um único fluxo de produção.
 
-## Built with v0
+🔗 **[Acesse a demonstração ao vivo aqui](https://painel-operacional-8ry8u2obk-ayshame.vercel.app)**
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+## 🚀 O Desafio de Negócio
+Operar três marcas distintas (Nordestina, Hamburgueria e Italiana) em uma mesma cozinha exige um controle rigoroso para evitar gargalos. O painel unifica pedidos de múltiplos canais (Mesa, iFood, App Próprio) e gerencia o SLA visualmente para garantir que nenhum prato atrase.
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_abuFHrADBnQ6ihlBIy8OWJ0j7moJ)
+## ✨ Funcionalidades Chave
+* **Arquitetura Multimarca:** Filtros em tempo real com contadores dinâmicos para cada bandeira do grupo.
+* **Monitoramento Ativo de SLA:** Alertas visuais (`animate-pulse` e mudança de cor para vermelho) baseados no tempo decorrido vs. meta estipulada (20 min).
+* **Fluxo Kanban Operacional:** Transição rápida de estados (Recebido ➔ Em Preparo ➔ Pronto) com um único clique.
+* **Observações Críticas em Destaque:** Alertas de restrições alimentares ou observações de clientes com alta visibilidade.
+* **Telemetria de Produto (Simulada):** Integração mockada com PostHog para rastreabilidade do ciclo de vida do pedido na cozinha (métricas de eficiência).
 
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+## 🛠️ Tecnologias Utilizadas
+* **Next.js 14** (App Router & Client Components)
+* **React** (Hooks de Estado e Efeitos de Tempo)
+* **Tailwind CSS** (Interface Responsiva e Estados de Alerta Dinâmicos)
+* **Lucide React** (Pacote de Ícones Modernos)
+* **TypeScript** (Tipagem estrita para segurança de dados dos pedidos)
+*se it.
