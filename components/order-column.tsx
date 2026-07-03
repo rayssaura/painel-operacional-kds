@@ -14,10 +14,11 @@ interface OrderColumnProps {
   status: OrderStatus
   orders: Order[]
   onAdvance: (id: string) => void
+  onRevert: (id: string) => void
   slaTimeLimit: number
 }
 
-export function OrderColumn({ title, status, orders, onAdvance, slaTimeLimit }: OrderColumnProps) {
+export function OrderColumn({ title, status, orders, onAdvance, onRevert, slaTimeLimit }: OrderColumnProps) {
   const columnOrders = orders.filter((order) => order.status === status)
 
   return (
@@ -37,7 +38,13 @@ export function OrderColumn({ title, status, orders, onAdvance, slaTimeLimit }: 
           </div>
         ) : (
           columnOrders.map((order) => (
-            <OrderCard key={order.id} order={order} onAdvance={onAdvance} slaTimeLimit={slaTimeLimit} />
+            <OrderCard
+              key={order.id}
+              order={order}
+              onAdvance={onAdvance}
+              onRevert={onRevert}
+              slaTimeLimit={slaTimeLimit}
+            />
           ))
         )}
       </div>
