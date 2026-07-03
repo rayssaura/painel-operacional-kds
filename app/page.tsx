@@ -1,23 +1,113 @@
-export default function Page() {
+"use client"
+
+import { Eye, Filter, LayoutDashboard } from "lucide-react"
+import { useOrders } from "@/hooks/use-orders"
+import { OrderColumn } from "@/components/order-column"
+import type { BrandId } from "@/types/order"
+
+export default function KDSPage() {
+  const { orders, allOrders, selectedBrand, setSelectedBrand, advanceOrder, slaTimeLimit } = useOrders()
+
+  // Lista de marcas para renderizar os botões de filtro
+  const brands: { id: BrandId | "all"; name: string; countColor: string }[] = [
+    { id: "all", name: "Todos os Pedidos", countColor: "bg-slate-200 text-slate-800" },
+    { id: "bode", name: "Bode do Nô", countColor: "bg-orange-500 text-white" },
+    { id: "burguer", name: "Burguer do Nô", countColor: "bg-red-500 text-white" },
+    { id: "italiano", name: "Italianô", countColor: "bg-emerald-500 text-white" },
+  ]
+
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[color:light-dark(#fff,#000)] text-[color:light-dark(#000,#fff)]">
-      <svg
-        aria-hidden="true"
-        className="size-20"
-        fill="none"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="currentColor"
-        strokeWidth="0.5"
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-slate-100 font-sans text-slate-900">
+      {/* 1. CABEÇALHO PRINCIPAL DO SISTEMA */}
+      <header className="z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="rounded-lg bg-amber-500 p-2 text-white">
+            <LayoutDashboard className="h-5 w-5" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold leading-tight text-slate-800">Painel Operacional KDS</h1>
+            <p className="text-xs font-medium text-slate-400">Grupo Bode do Nô • Linha de Produção</p>
+          </div>
+        </div>
+
+        {/* INDICADOR DE SLA / MONITORAMENTO */}
+        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+          <span>
+            SLA Monitorado: <strong>{slaTimeLimit} min</strong>
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="flex items-center gap-1 text-[11px] text-slate-400">
+            <Eye className="h-3 w-3" /> PostHog Ativo
+          </span>
+        </div>
+      </header>
+
+      {/* 2. BARRA DE FILTROS DE MARCA (MULTIMARCA) */}
+      <nav
+        className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3"
+        aria-label="Filtro por Marca"
       >
-        <path
-          d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-          strokeLinejoin="round"
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+          <div className="mr-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <Filter className="h-3.5 w-3.5" />
+            <span>Filtrar:</span>
+          </div>
+
+          {brands.map((brand) => {
+            const isActive = selectedBrand === brand.id
+            const count = brand.id === "all" ? allOrders.length : allOrders.filter((o) => o.brand === brand.id).length
+            return (
+              <button
+                key={brand.id}
+                onClick={() => setSelectedBrand(brand.id)}
+                className={`whitespace-nowrap rounded-xl border px-4 py-2 text-sm font-bold transition-all duration-150 ${
+                  isActive
+                    ? "scale-[1.02] border-slate-900 bg-slate-900 text-white shadow-sm"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span>{brand.name}</span>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${brand.countColor}`}>
+                    {count}
+                  </span>
+                </div>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Contador Geral Rápido */}
+        <div className="hidden text-xs font-medium text-slate-400 md:block">
+          Total carregado: <strong className="text-slate-700">{allOrders.length} pedidos ativos</strong>
+        </div>
+      </nav>
+
+      {/* 3. GRID DAS COLUNAS OPERACIONAIS */}
+      <main className="flex flex-1 select-none items-start justify-start gap-5 overflow-x-auto p-6">
+        <OrderColumn
+          title="📥 1. Recebidos"
+          status="pending"
+          orders={orders}
+          onAdvance={advanceOrder}
+          slaTimeLimit={slaTimeLimit}
         />
-      </svg>
-      <p className="absolute left-1/2 top-[calc(50%+56px)] -translate-x-1/2 whitespace-nowrap text-sm font-medium text-muted-foreground">
-        Your v0 generation will show here.
-      </p>
-    </main>
+        <OrderColumn
+          title="🍳 2. Em Preparo"
+          status="preparing"
+          orders={orders}
+          onAdvance={advanceOrder}
+          slaTimeLimit={slaTimeLimit}
+        />
+        <OrderColumn
+          title="✅ 3. Prontos para Despache"
+          status="ready"
+          orders={orders}
+          onAdvance={advanceOrder}
+          slaTimeLimit={slaTimeLimit}
+        />
+      </main>
+    </div>
   )
 }
